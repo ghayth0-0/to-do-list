@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - Your Minimal To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <i data-lucide="moon"></i>
+    </div>
+
+    <div class="container" id="app">
+        <header>
+            <h1>FocusFlow</h1>
+            <p class="subtitle">Your minimal productivity companion</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn" id="focusModeBtn">
+                <i data-lucide="target"></i>
+                <span>Focus Mode</span>
+            </button>
+            <button class="btn active" id="allTasksBtn">
+                <i data-lucide="list"></i>
+                <span>All Tasks</span>
+            </button>
+            <button class="btn" id="calendarBtn">
+                <i data-lucide="calendar"></i>
+                <span>Calendar</span>
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="trending-up"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Today's Progress</div>
+                    <div class="stat-value" id="progressValue">0%</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Completed Today</div>
+                    <div class="stat-value" id="completedToday">0 / 0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="list-checks"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-label">Total Tasks</div>
+                    <div class="stat-value" id="totalTasks">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-box">
+            <i data-lucide="quote" class="quote-icon"></i>
+            <p class="quote-text" id="dailyQuote">"Loading inspiration..."</p>
+        </div>
+
+        <div class="task-input-container">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="What needs to be done?" 
+                    autocomplete="off"
+                >
+                <input 
+                    type="date" 
+                    id="taskDate" 
+                    class="task-date-input"
+                >
+                <select id="prioritySelect" class="priority-select">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <select id="categorySelect">
+                    <option value="work">Work</option>
+                    <option value="study">Study</option>
+                    <option value="personal">Personal</option>
+                </select>
+                <button class="btn btn-primary" id="addTaskBtn">
+                    <i data-lucide="plus"></i>
+                    <span>Add Task</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="view-container" id="viewContainer">
+            <!-- Task List View -->
+            <div class="tasks-view" id="tasksView">
+                <div class="tasks-header">
+                    <h2 id="viewTitle">All Tasks</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i data-lucide="list"></i>
+                            <span>All</span>
+                        </button>
+                        <button class="filter-btn" data-filter="high">
+                            <i data-lucide="alert-circle"></i>
+                            <span>High</span>
+                        </button>
+                        <button class="filter-btn" data-filter="medium">
+                            <i data-lucide="circle"></i>
+                            <span>Medium</span>
+                        </button>
+                        <button class="filter-btn" data-filter="low">
+                            <i data-lucide="minus-circle"></i>
+                            <span>Low</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="tasks-container" id="tasksContainer">
+                    <div class="empty-state" id="emptyState">
+                        <i data-lucide="inbox" class="empty-state-icon"></i>
+                        <p>No tasks yet. Start by adding your first task!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div class="calendar-view" id="calendarView" style="display: none;">
+                <div class="calendar-header">
+                    <button class="btn" id="prevMonth">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <h2 id="currentMonth">Month Year</h2>
+                    <button class="btn" id="nextMonth">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+                <div class="selected-day-tasks" id="selectedDayTasks">
+                    <h3 id="selectedDayTitle">Select a day</h3>
+                    <div id="dayTasksContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
